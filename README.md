@@ -1,14 +1,22 @@
-<div dir="rtl">
+<div align="center" dir="rtl">
 
-# قائمة dmenu بالعربية
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/header-dark.png">
+  <img alt="القائمة" width="420" src="images/header-light.png">
+</picture>
 
-قائمة تعرض العربية كما تكتب، وتجد الكلمة كيفما كتبت: اكتب `احمد` فتجد «أَحْمَد» و«إحمد».
+### قائمة لسطح المكتب تقرأ العربية وتجدها
 
-هذه نسخة معدلة من [dmenu](https://tools.suckless.org/dmenu/)، القائمة الصغيرة لنظام X11 من مشروع suckless.
 
 </div>
 
-![Arabic in the original dmenu, then with this version](images/before-after.png)
+<div dir="rtl">
+
+اكتب `احمد` فتجد «أَحْمَد» و«إحمد». وهي نسخة معدلة من [dmenu](https://tools.suckless.org/dmenu/)، القائمة الصغيرة لنظام X11 من مشروع suckless.
+
+</div>
+
+<p align="center"><img alt="قوائم عربية في dmenu الأصلية ثم في هذه النسخة" src="images/before-after.png"></p>
 
 <div dir="rtl">
 
@@ -16,10 +24,11 @@
 
 1. **الحروف متصلة ومرتبة**، و«لا» حرف واحد، والتشكيل في مكانه.
 2. **البحث** لا يفرق بين أ إ آ ا، ولا بين ة ه، ولا ى ي، ولا ٢٠٠٤ و 2004، ويتجاهل التشكيل والتطويل. وما طابق كتابتك تماما يأتي أولا.
-3. **المؤشر** في الجهة الصحيحة. وفي القائمة العمودية (`-l`) يتبع السهمان النص العربي.
+3. **المؤشر** في الجهة الصحيحة. وفي القائمة العمودية (<code dir="ltr">-l</code>) يتبع السهمان النص العربي.
 4. **ما تختاره يطبع كما كتب** دون أي تغيير، فتعمل برامجك كما كانت.
 
-اسم الملف مثل `تقرير.pdf` يبقى لاحقه على اليمين، وتبقى الأسطر كلها على يسار القائمة.
+اسم الملف مثل <code dir="ltr">تقرير.pdf</code> يبقى لاحقه على اليمين، وتبقى الأسطر كلها على يسار القائمة.
+
 
 ## التثبيت
 
@@ -29,6 +38,25 @@
 
 ```sh
 sudo pacman -S --needed base-devel git libxft libxinerama fribidi harfbuzz ttf-dejavu
+```
+
+<div dir="rtl">
+
+على دبيان وأوبنتو:
+
+</div>
+
+```sh
+sudo apt install build-essential git libx11-dev libxinerama-dev libxft-dev libfribidi-dev libharfbuzz-dev fonts-dejavu
+```
+
+<div dir="rtl">
+
+ثم:
+
+</div>
+
+```sh
 git clone https://github.com/bilarabiya/dmenu-arabic
 cd dmenu-arabic
 make
@@ -41,7 +69,7 @@ ls | ./dmenu -l 10
 
 ## الخط
 
-يحدد `arabicfonts` في `config.h` قائمة خطوط، ويستعمل أول خط فيه كل حروف الكلمة: [كوكب مونو](https://github.com/aiaf/kawkab-mono) ثم DejaVu Sans Mono. الصورة هنا بخط كوكب مونو. يغير `arabicscale` حجم العربية بالنسبة إلى خطك، ويثخن الخط إذا كان أصغر من `arabicthicken` بكسل، والصفر يوقف ذلك.
+يحدد `arabicfonts` في `config.h` قائمة خطوط، ويستعمل أول خط فيه كل حروف الكلمة: [كوكب مونو](https://github.com/aiaf/kawkab-mono) ثم DejaVu Sans Mono. الصورة أعلاه بخط كوكب مونو. يغير `arabicscale` حجم العربية بالنسبة إلى خطك، ويثخن الخط إذا كان أصغر من `arabicthicken` بكسل، والصفر يوقف ذلك.
 
 ## حدود معروفة
 
@@ -54,23 +82,16 @@ ls | ./dmenu -l 10
 
 قواعد الحروف من [يُسر](https://github.com/bilarabiya/yusr)، والطرفية من المشروع نفسه هي [st-arabic](https://github.com/bilarabiya/st-arabic).
 
+## للمطورين
+
+شفرة العربية في `arabic.c` و `fold.h`. ويحتاج `make test` إلى Xvfb و xdotool و xdpyinfo.
+
 </div>
 
-# dmenu with Arabic
+<br>
 
-dmenu that shows Arabic the way it is written and finds a word however it was spelled: type `احمد` and it finds "أَحْمَد" and "إحمد". Based on the latest official [dmenu](https://tools.suckless.org/dmenu/).
+<div align="center" dir="rtl">
 
-1. Letters are joined and in order, with diacritics in place. Persian works too.
-2. Search treats أ إ آ ا as one letter, and likewise ة ه, ى ي, and Arabic and Western digits. Diacritics and tatweel are ignored. The exact spelling always comes first.
-3. The cursor is on the correct side. In a vertical list (`-l`) the left and right arrows follow Arabic text.
-4. The chosen line is printed exactly as it came in. Lines without Arabic are drawn by dmenu's own code.
+جزء من [بالعربية](https://github.com/bilarabiya) · رخصة MIT
 
-**Build:** it needs FriBidi and HarfBuzz besides what dmenu needs, then `make`. On Debian and Ubuntu: `libx11-dev libxinerama-dev libxft-dev libfribidi-dev libharfbuzz-dev`. `make test` needs Xvfb, xdotool and xdpyinfo.
-
-**Font:** `arabicfonts` in `config.h`, Kawkab Mono first, then DejaVu Sans Mono. `arabicscale` sets the size next to your main font, and fonts below `arabicthicken` pixels are thickened.
-
-**Limits:** the hamza under إ can be slightly cut in the last row. Hebrew is ordered, in whatever font the system picks.
-
-The [bidi patch](https://tools.suckless.org/dmenu/patches/bidi/) on the suckless site joins and orders letters and is much smaller. This version adds the search, the cursor, diacritics, لا as one letter, and the font settings.
-
-MIT license, like dmenu. The code for Arabic is in `arabic.c` and `fold.h`.
+</div>
