@@ -29,7 +29,7 @@
 
 ```sh
 sudo pacman -S --needed base-devel git libxft libxinerama fribidi harfbuzz ttf-dejavu
-git clone https://github.com/saeeedhany/dmenu-arabic
+git clone https://github.com/bilarabiya/dmenu-arabic
 cd dmenu-arabic
 make
 ls | ./dmenu -l 10
@@ -52,7 +52,7 @@ ls | ./dmenu -l 10
 
 في موقع suckless [رقعة bidi](https://tools.suckless.org/dmenu/patches/bidi/) تصل الحروف وترتبها، وهي أصغر بكثير. وتزيد هذه النسخة البحث ومكان المؤشر والتشكيل و«لا» والخط.
 
-قواعد الحروف من [يُسر](https://github.com/saeeedhany/yusr)، والطرفية من المشروع نفسه هي [st-arabic](https://github.com/saeeedhany/st-arabic).
+قواعد الحروف من [يُسر](https://github.com/bilarabiya/yusr)، والطرفية من المشروع نفسه هي [st-arabic](https://github.com/bilarabiya/st-arabic).
 
 </div>
 
