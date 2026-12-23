@@ -16,7 +16,17 @@
 
 </div>
 
-<p align="center"><img alt="قوائم عربية في dmenu الأصلية ثم في هذه النسخة" src="images/before-after.png"></p>
+<div align="center" dir="rtl">
+
+**قبل**
+
+<img alt="قوائم عربية في dmenu الأصلية" src="images/before.png">
+
+**بعد**
+
+<img alt="القوائم نفسها في هذه النسخة" src="images/after.png">
+
+</div>
 
 <div dir="rtl">
 
