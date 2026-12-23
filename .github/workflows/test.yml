@@ -1,0 +1,10 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libx11-dev libxinerama-dev libxft-dev libharfbuzz-dev libfribidi-dev fonts-dejavu xvfb xdotool x11-utils
+      - run: make
+      - run: make test
