@@ -18,13 +18,7 @@
 
 <div align="center" dir="rtl">
 
-**قبل**
-
-<img alt="قوائم عربية في dmenu الأصلية" src="images/before.png">
-
-**بعد**
-
-<img alt="القوائم نفسها في هذه النسخة" src="images/after.png">
+<p align="center"><img alt="كتابة احمد ثم المكتبه في القائمة تجد الأسماء كيفما كتبت" src="images/demo.gif"></p>
 
 </div>
 
