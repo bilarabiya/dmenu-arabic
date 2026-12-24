@@ -1,0 +1,14 @@
+#!/bin/sh
+place=$(dirname "$(readlink -f "$0")")
+cachedir="${XDG_CACHE_HOME:-"$HOME/.cache"}"
+cache="$cachedir/dmenu_run"
+mkdir -p "$cachedir"
+list() {
+	IFS=:
+	if "$place/stest" -dqr -n "$cache" $PATH; then
+		"$place/stest" -flx $PATH | sort -u | tee "$cache"
+	else
+		cat "$cache"
+	fi
+}
+list | "$place/dmenu-arabic" "$@" | ${SHELL:-"/bin/sh"} &

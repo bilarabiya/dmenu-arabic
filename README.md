@@ -36,6 +36,20 @@
 
 ## التثبيت
 
+أسهل طريق هو [ضبط](https://github.com/bilarabiya/dabt). يضيفها بجانب dmenu التي عندك، باسم `dmenu-arabic`، ومعها خط كوكب مونو:
+
+</div>
+
+```sh
+dabt add menu
+```
+
+<div dir="rtl">
+
+ثم ضع `dmenu-arabic-run` مكان `dmenu_run` في اختصار لوحة المفاتيح. النسخة الجاهزة في [صفحة الإصدارات](https://github.com/bilarabiya/dmenu-arabic/releases)، لأجهزة إنتل و AMD ذات 64 بت، وجربت على آرتش ودبيان وأوبنتو وفيدورا. ويبنيها الملف `release/build.sh`.
+
+### البناء من المصدر
+
 تحتاج ما تحتاجه dmenu، ومعه FriBidi و HarfBuzz. على آرتش:
 
 </div>
