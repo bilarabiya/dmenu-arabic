@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-version=5.4-1
+version=5.4-2
 export DEBIAN_FRONTEND=noninteractive SOURCE_DATE_EPOCH=1767225600 LC_ALL=C.UTF-8
 apt-get update -qq
 apt-get install -y -qq --no-install-recommends gcc g++ make pkg-config libc6-dev libx11-dev libxft-dev libxrender-dev libxinerama-dev libxext-dev libfribidi-dev libfontconfig-dev libfreetype-dev xz-utils curl ca-certificates unzip >/dev/null
